@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="AXON é um estúdio de pesquisa em movimento: um registro aberto de estudos de renderização em tempo real envolvendo partículas, fluidos e superfícies definidas por funções (signed surfaces)."
+  />
+  <title>AXON..</title>
+  <link rel="stylesheet" href="axon.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js" defer></script>
+  <script src="axon.js" defer></script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <main class="ui" aria-label="AXON — Centro de pesquisa em movimento">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="Símbolo AXON">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6" />
+        <polygon
+          points="20,4.5 22.8,15.2 30.9,9.1 24.8,17.2 35.5,20 24.8,22.8 30.9,30.9 22.8,24.8 20,35.5 17.2,24.8 9.1,30.9 15.2,22.8 4.5,20 15.2,17.2 9.1,9.1 17.2,15.2"
+          fill="#fff"
+        />
+      </svg>
+      <div class="brand-copy">
+        <div class="brand-name">AXON</div>
+        <div class="brand-subtitle">Motion research</div>
+      </div>
+    </div>
+
+    <div class="counter" aria-label="Índice 07">07</div>
+
+    <div class="tags" aria-label="Categorias dos estudos">
+      <span class="chip is-active">All</span>
+      <span class="chip">Light</span>
+      <span class="chip">Physics</span>
+      <span class="chip">Fluids</span>
+      <span class="chip">Grid</span>
+      <span class="chip">Audio</span>
+      <span class="chip">Volumes</span>
+      <span class="chip">Particles</span>
+      <span class="chip">Capture</span>
+      <span class="chip">Render</span>
+    </div>
+
+    <aside class="list" aria-label="Estudos em movimento">
+      <article class="card">
+        <div class="thumb">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="meta">
+          <span>Lattices / zona</span>
+          <span class="meta-note">Luz ambiente<br />estudo</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="meta">
+          <span>Prisma / casca</span>
+          <span class="meta-note">Dispersão<br />renderização</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="meta">
+          <span>Nebular / loop</span>
+          <span class="meta-note">Procedural<br />sequência</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="meta">
+          <span>Queda / avanço</span>
+          <span class="meta-note">Movimento de câmera<br />(dolly) / estudo</span>
+        </div>
+      </article>
+    </aside>
+
+    <aside class="about" aria-label="Sobre o estúdio">
+      <section class="about-block">
+        <h1>Info</h1>
+        <p>Os estudos são publicados à medida que são criados e podem não funcionar em todos os dispositivos.</p>
+      </section>
+
+      <section class="about-block">
+        <h2>Objetivos</h2>
+        <p>Um registro aberto de pesquisas em renderização em tempo real: superfícies, fluidos, campos e as pequenas ferramentas que desenvolvemos para moldá-los.</p>
+        <p>O objetivo é manter o trabalho visível e oferecer a cada novo projeto um espaço para evoluir.</p>
+      </section>
+
+      <section class="about-block">
+        <h2>Explorando</h2>
+        <ul>
+          <li>Superfícies definidas por funções (signed surfaces)</li>
+          <li>Turbulência no cursor</li>
+          <li>Processamento via compute shaders</li>
+          <li>Tipografia no espaço 3D</li>
+        </ul>
+      </section>
+
+      <section class="about-block">
+        <h2>Contato</h2>
+        <a href="#">Índice -&gt; AXON</a>
+        <a href="mailto:hello@axonlab.dev">E-mail -&gt; hello@axonlab.dev</a>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

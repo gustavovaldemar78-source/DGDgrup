@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGDSoftware — Software feito em conjunto</title>
+  <meta name="description" content="O DGD reúne desenvolvedores para projetar, revisar e publicar soluções de software em comunidade." />
+  <link rel="icon" type="image/png" href="assets/dgd-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="DGDSoftware — Início">
+        <span class="brand-mark" id="header-brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">DGD<span class="brand-accent">Software</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <span class="nav-signal" aria-hidden="true"></span>
+        <a href="#grupo">O grupo</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#integrantes">Integrantes</a>
+        <a href="#comunidade">Comunidade</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#contato">Falar com o DGD</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
+      <div class="container mobile-menu-inner">
+        <a href="#grupo">O grupo</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#integrantes">Integrantes</a>
+        <a href="#comunidade">Comunidade</a>
+        <a class="btn btn-primary" href="#contato">Falar com o DGD</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO (Full-bleed editorial + real Three.js 3D sculpture) -->
+    <section class="section hero ground-light" id="inicio">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title hero-enter enter-lead" id="hero-title">
+            Se você pode<br />
+            imaginar,<br />
+            <span class="title-accent">nós podemos fazer.</span>
+          </h1>
+          <p class="hero-lead hero-enter enter-sub" id="hero-lead">
+            Grupo de desenvolvedores reunido para projetar software bem estruturado, testar ideias em conjunto e publicar soluções reais.
+          </p>
+          <div class="hero-cta hero-enter enter-cta">
+            <a class="btn btn-primary" href="#grupo">Conhecer o grupo</a>
+            <a class="btn btn-ghost" href="#contato">Falar sobre um projeto</a>
+          </div>
+        </div>
+
+        <div class="hero-canvas-col">
+          <div class="hero-particle-field hero-enter enter-deco" aria-hidden="true">
+            <span class="hero-particle-layer hero-particle-layer--blue"></span>
+            <span class="hero-particle-layer hero-particle-layer--lime"></span>
+          </div>
+          <div class="webgl-stage hero-enter enter-stage" id="webgl-stage" aria-label="Monograma tridimensional interativo do DGD">
+            <div class="webgl-mount" id="webgl-mount"></div>
+            <div class="webgl-fallback" id="webgl-fallback" hidden>
+              <img src="assets/dgd-logo.png" alt="Logomarca DGDSoftware" />
+            </div>
+          </div>
+
+          <p class="stage-instruction">Arraste para girar a marca ou use os controles para explorar.</p>
+          <div class="stage-bar" role="group" aria-label="Controles do modelo 3D">
+            <button class="stage-btn" id="btn-explode" type="button" aria-pressed="false">Separar peças</button>
+            <button class="stage-btn" id="btn-xray" type="button" aria-pressed="false">Ver malha</button>
+            <button class="stage-btn" id="btn-reset" type="button">Recentrar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O GRUPO (Cinza blueprint #E7EAF0) -->
+    <section class="section about ground-tonal" id="grupo">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 class="section-title">Software sob medida para cada necessidade</h2>
+          <p class="body-text">
+            O DGD reúne pessoas com repertórios diferentes para discutir arquitetura, desenvolver produtos e revisar decisões em conjunto.
+          </p>
+        </div>
+
+        <div class="diagram-panel" aria-label="Método de trabalho DGD">
+          <div class="diagram-svg-wrap">
+            <svg class="dgd-flow-svg" viewBox="0 0 560 210" fill="none" role="img" aria-label="Fluxo entre Descoberta, Engenharia e Entrega">
+              <path d="M126 105 H214" class="flow-link" />
+              <path d="M346 105 H434" class="flow-link" />
+              <path d="M280 28 V182" class="flow-axis" />
+
+              <g class="flow-node is-active" data-phase="descoberta" tabindex="0" role="button" aria-label="Fase Descoberta">
+                <polygon points="36,42 118,42 152,105 118,168 36,168" class="node-shape" />
+                <text x="86" y="116" text-anchor="middle" class="node-letter">D</text>
+              </g>
+
+              <g class="flow-node" data-phase="engenharia" tabindex="0" role="button" aria-label="Fase Engenharia">
+                <polygon points="222,42 338,42 356,105 338,168 222,168 204,105" class="node-shape" />
+                <text x="280" y="116" text-anchor="middle" class="node-letter">G</text>
+              </g>
+
+              <g class="flow-node" data-phase="entrega" tabindex="0" role="button" aria-label="Fase Entrega">
+                <polygon points="408,42 490,42 532,105 490,168 408,168" class="node-shape" />
+                <text x="462" y="116" text-anchor="middle" class="node-letter">D</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sliding-tabs diagram-tabs" data-sliding-tabs role="tablist" aria-label="Etapas do método">
+            <span class="tab-pill" aria-hidden="true"></span>
+            <button class="diag-tab is-active" type="button" data-phase="descoberta" role="tab" aria-selected="true">Descoberta</button>
+            <button class="diag-tab" type="button" data-phase="engenharia" role="tab" aria-selected="false">Engenharia</button>
+            <button class="diag-tab" type="button" data-phase="entrega" role="tab" aria-selected="false">Entrega</button>
+          </div>
+
+          <div class="diagram-detail swap-region" id="diag-swap" aria-live="polite">
+            <h3 id="diag-title"></h3>
+            <p id="diag-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section class="section projects ground-light" id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Projetos</h2>
+            <p class="body-text muted">Trabalhos do grupo, apresentados com contexto e resultados quando estiverem disponíveis para compartilhar.</p>
+          </div>
+
+          <div class="sliding-tabs view-switch" data-sliding-tabs role="group" aria-label="Modo de visualização dos projetos" hidden>
+            <span class="tab-pill dark-pill" aria-hidden="true"></span>
+            <button class="switch-btn is-active" type="button" data-view="visual" aria-pressed="true">Visual</button>
+            <button class="switch-btn" type="button" data-view="list" aria-pressed="false">Lista</button>
+          </div>
+        </div>
+
+        <div class="projects-stage swap-region" id="projects-stage">
+          <div class="projects-visual" id="projects-visual"></div>
+          <div class="projects-list" id="projects-list" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decisões técnicas -->
+    <section class="section tech ground-tonal" id="tecnologias">
+      <div class="container tech-layout">
+        <div class="tech-visual">
+          <svg class="iso-stack" viewBox="0 0 460 360" fill="none" role="img" aria-label="Diagrama de quatro camadas de decisão técnica">
+            <g class="iso-layer" data-layer="infra" tabindex="0" role="button" aria-label="Camada Infraestrutura">
+              <polygon points="230,228 400,282 230,336 60,282" class="iso-face" />
+              <text x="230" y="289" text-anchor="middle" class="iso-text">Infraestrutura</text>
+            </g>
+            <g class="iso-layer" data-layer="dados" tabindex="0" role="button" aria-label="Camada Dados e IA">
+              <polygon points="230,164 400,218 230,272 60,218" class="iso-face" />
+              <text x="230" y="225" text-anchor="middle" class="iso-text">Dados &amp; IA</text>
+            </g>
+            <g class="iso-layer" data-layer="backend" tabindex="0" role="button" aria-label="Camada Servidor e APIs">
+              <polygon points="230,100 400,154 230,208 60,154" class="iso-face" />
+              <text x="230" y="161" text-anchor="middle" class="iso-text">Servidor &amp; APIs</text>
+            </g>
+            <g class="iso-layer is-active" data-layer="frontend" tabindex="0" role="button" aria-label="Camada Interface">
+              <polygon points="230,36 400,90 230,144 60,90" class="iso-face" />
+              <text x="230" y="97" text-anchor="middle" class="iso-text">Interface</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tech-copy">
+          <h2 class="section-title">Decisões técnicas, camada a camada.</h2>
+          <p class="body-text muted">A ferramenta certa depende do problema. Explore quatro áreas comuns a produtos digitais.</p>
+
+          <div class="sliding-tabs layer-buttons" data-sliding-tabs role="tablist" aria-label="Camadas de decisão técnica">
+            <span class="tab-pill brand-pill" aria-hidden="true"></span>
+            <button class="layer-btn is-active" type="button" data-layer="frontend" role="tab" aria-selected="true">Interface</button>
+            <button class="layer-btn" type="button" data-layer="backend" role="tab" aria-selected="false">Servidor &amp; APIs</button>
+            <button class="layer-btn" type="button" data-layer="dados" role="tab" aria-selected="false">Dados &amp; IA</button>
+            <button class="layer-btn" type="button" data-layer="infra" role="tab" aria-selected="false">Infraestrutura</button>
+          </div>
+
+          <div class="layer-detail swap-region" id="layer-swap" aria-live="polite">
+            <h3 id="layer-title"></h3>
+            <p id="layer-desc"></p>
+            <ul class="tech-items" id="layer-items"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pessoas -->
+    <section class="section members ground-light" id="integrantes">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Quem constrói o DGD</h2>
+          <p class="body-text muted head-side">As pessoas por trás do trabalho.</p>
+        </div>
+
+        <div class="members-layout">
+          <div class="members-list" id="members-list" role="listbox" aria-label="Integrantes do DGD"></div>
+
+          <aside class="member-preview swap-region" id="member-swap" aria-live="polite">
+            <div class="portrait-frame" id="portrait-frame">
+              <div class="portrait-geo" id="portrait-geo" aria-hidden="true"></div>
+              <span class="portrait-initials" id="member-initials">A</span>
+              <img class="portrait-img" id="member-photo" alt="" hidden />
+            </div>
+            <div class="member-info">
+              <h3 id="member-preview-name"></h3>
+              <p class="member-preview-role" id="member-preview-role"></p>
+              <p id="member-preview-bio"></p>
+              <a class="member-link" id="member-preview-link" href="#" target="_blank" rel="noreferrer" hidden>Ver perfil</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perguntas frequentes -->
+    <section class="section faq-section ground-light" id="comunidade" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <h2 class="faq-title" id="faq-title">Perguntas<strong>frequentes</strong></h2>
+
+          <button
+            class="faq-whatsapp"
+            type="button"
+            disabled
+            title="O número oficial do WhatsApp ainda não foi informado."
+            aria-label="Chamar no WhatsApp; número oficial ainda não informado"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.1 11.6a8.1 8.1 0 0 1-12 7.1L3 20l1.3-4.9a8.1 8.1 0 1 1 15.8-3.5Z" />
+              <path d="M8.2 7.7c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.8c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.8.6-.6-.1-1.4-.4-2.4-.9-1.1-.6-2-1.5-2.7-2.5-.7-1-.9-1.8-.9-2.4 0-.6.3-1.2.6-1.6Z" />
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </button>
+
+          <a class="faq-written-cta" href="#contato">
+            <span class="faq-written-copy">
+              <strong>Prefere receber a proposta por escrito?</strong>
+              <span>Responda 4 perguntas, leva 1 minuto.</span>
+            </span>
+            <span class="faq-written-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="faq-accordion" aria-label="Respostas sobre software sob medida">
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-price" type="button" aria-expanded="false" aria-controls="faq-answer-price">
+                <span>Quanto custa um software sob medida?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-price" role="region" aria-labelledby="faq-question-price" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>O valor depende do escopo, das integrações e da complexidade. Depois de entender sua necessidade, apresentamos uma proposta clara antes de qualquer compromisso.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-deadline" type="button" aria-expanded="false" aria-controls="faq-answer-deadline">
+                <span>Qual o prazo?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-deadline" role="region" aria-labelledby="faq-question-deadline" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>O prazo depende do que precisa ser construído. Com o escopo alinhado, combinamos as etapas e entregas antes de começar.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="true">
+            <h3>
+              <button class="faq-question" id="faq-question-viability" type="button" aria-expanded="true" aria-controls="faq-answer-viability">
+                <span>E se a minha ideia não for viável?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-viability" role="region" aria-labelledby="faq-question-viability" aria-hidden="false">
+              <div class="faq-answer-inner">
+                <p>A conversa serve para isso. Em 30 a 45 minutos, entendemos se dá para construir, o que entra e o que fica de fora. Sem compromisso de seguir. Se a ideia não parar em pé, você sai com um mapa, não com um contrato.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-code" type="button" aria-expanded="false" aria-controls="faq-answer-code">
+                <span>O código é meu mesmo?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-code" role="region" aria-labelledby="faq-question-code" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>Propriedade do código, acesso ao repositório e direitos de uso são alinhados na proposta antes do início do trabalho.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-delivery" type="button" aria-expanded="false" aria-controls="faq-answer-delivery">
+                <span>E depois da entrega?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-delivery" role="region" aria-labelledby="faq-question-delivery" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>Suporte e melhorias podem ser combinados conforme a necessidade. O que está incluído fica descrito na proposta.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-scope" type="button" aria-expanded="false" aria-controls="faq-answer-scope">
+                <span>E se eu ainda não tiver o escopo fechado?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-scope" role="region" aria-labelledby="faq-question-scope" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>Não precisa chegar com tudo definido. A conversa ajuda a organizar objetivos, prioridades e dúvidas para entender os próximos passos.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-products" type="button" aria-expanded="false" aria-controls="faq-answer-products">
+                <span>Vocês só fazem aplicativo?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-products" role="region" aria-labelledby="faq-question-products" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>Não. A solução pode ser um sistema web, uma integração, uma automação ou outro tipo de software, dependendo do problema.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-open="false">
+            <h3>
+              <button class="faq-question" id="faq-question-payment" type="button" aria-expanded="false" aria-controls="faq-answer-payment">
+                <span>Como é o pagamento?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-payment" role="region" aria-labelledby="faq-question-payment" aria-hidden="true" inert>
+              <div class="faq-answer-inner">
+                <p>As condições e etapas de pagamento são apresentadas na proposta e acordadas antes do início do trabalho.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section contact ground-light" id="contato">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <h2 class="section-title">Vamos conversar sobre software?</h2>
+          <p class="body-text muted">
+            Use o formulário para preparar sua mensagem. O envio ainda não está conectado.
+          </p>
+          <div class="channels-list" id="channels-list"></div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <label class="field">
+            <span>Seu nome</span>
+            <input type="text" name="nome" placeholder="Como podemos chamar você" required />
+          </label>
+          <label class="field">
+            <span>E-mail ou contato</span>
+            <input type="text" name="contato" placeholder="voce@exemplo.com" required />
+          </label>
+          <label class="field">
+            <span>Assunto</span>
+            <select name="assunto">
+              <option>Conversar sobre um projeto</option>
+              <option>Conhecer ou entrar na comunidade</option>
+              <option>Parceria ou evento</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mensagem</span>
+            <textarea name="mensagem" rows="3" placeholder="Conte brevemente o que você tem em mente"></textarea>
+          </label>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Validar dados</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé (Grafite profundo #11151B) -->
+  <footer class="site-footer ground-dark">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <span class="footer-mark" id="footer-brand-mark" aria-hidden="true"></span>
+          <span class="brand-text on-dark">DGD<span class="brand-accent-light">Software</span></span>
+        </div>
+        <span class="footer-copy" id="footer-copy">© 2026 DGDSoftware</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="#inicio">Topo</a>
+        <a href="#grupo">O grupo</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#integrantes">Integrantes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Animated Slide-Over Project Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" data-open="false" aria-hidden="true">
+    <div class="project-drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-cat" id="drawer-cat"></span>
+          <h3 id="drawer-title"></h3>
+        </div>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="Fechar detalhes">Fechar</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-media" id="drawer-media"></div>
+        <p class="drawer-desc" id="drawer-desc"></p>
+        <div class="drawer-stack" id="drawer-stack"></div>
+        <div class="drawer-grid">
+          <div>
+            <h4>Contexto</h4>
+            <p id="drawer-context"></p>
+          </div>
+          <div>
+            <h4>Entregas</h4>
+            <p id="drawer-deliverables"></p>
+          </div>
+        </div>
+        <div class="drawer-actions" id="drawer-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
